@@ -31,7 +31,7 @@ app.use(
 
 app.use(
   cors({
-    origin: config.clientUrl.split(","),
+    origin: true,
     credentials: true,
   }),
 );
