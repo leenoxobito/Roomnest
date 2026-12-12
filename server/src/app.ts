@@ -29,9 +29,13 @@ app.use(
   }),
 );
 
+const allowedOrigins = config.clientUrl
+  .split(",")
+  .map((url) => url.trim().replace(/\/$/, ""));
+
 app.use(
   cors({
-    origin: true,
+    origin: allowedOrigins,
     credentials: true,
   }),
 );
