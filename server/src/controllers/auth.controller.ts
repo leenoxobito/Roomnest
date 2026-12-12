@@ -1,6 +1,5 @@
-import type { RequestHandler, CookieOptions } from "express";
+import type { RequestHandler, CookieOptions, Request } from "express";
 import catchAsync from "../utils/catchAsync";
-import config from "../config/env";
 import * as authService from "../services/auth.service";
 import type { RegisterInput, LoginInput } from "../validators/auth.validators";
 import AppError from "../utils/AppError";
@@ -22,9 +21,14 @@ export const register: RequestHandler = catchAsync(async (req, res) => {
 });
 
 export const verifyEmail: RequestHandler = catchAsync(async (req, res) => {
-  const { token } = req.body as { token?: string };
-  if (!token) throw new AppError("Token is required", 400);
+  const token = (req.params as { token: string })["token"];
+
+  if (!token) {
+    throw new AppError("Token is required", 400);
+  }
+
   await authService.verifyEmail(token);
+
   res.json({
     success: true,
     message: "Email verified. Proceed to login",
@@ -55,22 +59,30 @@ export const refresh: RequestHandler = catchAsync(async (req, res) => {
   const result = await authService.refresh(
     req.cookies.refreshToken as string | undefined,
   );
+
+  res.cookie("refreshToken", result.refreshToken, cookieOptions);
+
   res.json({
     success: true,
     accessToken: result.accessToken,
+    user: result.user,
   });
 });
-
 export const logout: RequestHandler = catchAsync(async (req, res) => {
-  if (!req.user)
+  if (!req.user) {
     throw new Error("Authentication middleware did not set req.user");
+  }
+
   await authService.logout(
     req.user.id,
     req.cookies.refreshToken as string | undefined,
   );
+
+  res.clearCookie("refreshToken", cookieOptions);
+
   res.json({
     success: true,
-    message: "Email verifies. Proceed to login",
+    message: "Logged out successfully",
   });
 });
 
