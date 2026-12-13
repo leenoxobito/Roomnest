@@ -5,7 +5,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
 import swaggerUi from "swagger-ui-express";
-import authRoutes from "./routes/auth.routes";
+import routes from "./routes";
 import type { Request, Response } from "express";
 
 import config from "./config/env";
@@ -59,7 +59,7 @@ app.use(
   }),
 );
 
-app.use("/api/auth", authRoutes);
+app.use("/api", routes);
 
 app.get("/api/health", (_req: Request, res: Response) => {
   res.json({ ok: true });
