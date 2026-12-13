@@ -3,13 +3,13 @@ import { getAuth } from "firebase-admin/auth";
 
 const projectId = process.env.FIREBASE_PROJECT_ID;
 const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
-const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+const encodedPrivateKey = process.env.FIREBASE_PRIVATE_KEY_BASE64;
 
-if (!projectId || !clientEmail || !privateKey) {
-  throw new Error(
-    "Missing Firebase Admin environment variables. Check FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL and FIREBASE_PRIVATE_KEY.",
-  );
+if (!projectId || !clientEmail || !encodedPrivateKey) {
+  throw new Error("Missing Firebase Admin environment variables.");
 }
+
+const privateKey = Buffer.from(encodedPrivateKey, "base64").toString("utf8");
 
 const firebaseApp =
   getApps().length > 0
