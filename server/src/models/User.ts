@@ -1,9 +1,4 @@
-
-import mongoose, {
-  Schema,
-  Model,
-  HydratedDocument,
-} from "mongoose";
+import mongoose, { Schema, Model, HydratedDocument } from "mongoose";
 import bcrypt from "bcrypt";
 
 export type UserRole = "student" | "landlord" | "admin";
@@ -23,6 +18,7 @@ export interface IUser {
   firebaseUid?: string;
   isVerified: boolean;
   isApproved: boolean;
+  status: "active" | "suspended";
   phone?: string;
   avatar?: {
     url?: string;
@@ -105,6 +101,11 @@ const userSchema = new Schema<IUser, UserModel, UserMethods>(
       type: Boolean,
       default: false,
     },
+    status: {
+      type: String,
+      enum: ["active", "suspended"],
+      default: "active",
+    },
 
     phone: String,
 
@@ -124,9 +125,7 @@ const userSchema = new Schema<IUser, UserModel, UserMethods>(
   { timestamps: true },
 );
 
-userSchema.static("hashPassword", (plain: string) =>
-  bcrypt.hash(plain, 12),
-);
+userSchema.static("hashPassword", (plain: string) => bcrypt.hash(plain, 12));
 
 userSchema.method(
   "comparePassword",

@@ -52,7 +52,20 @@ async function issueTokens(user: UserDocument, rememberMe = false) {
 
   await user.save();
 
-  return { user, accessToken, refreshToken };
+  const publicUser = {
+    _id: user.id,
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    phone: user.phone,
+    isVerified: user.isVerified,
+    landlordApproved: user.isApproved,
+    status: user.status,
+    createdAt: user.createdAt,
+  };
+
+  return { user: publicUser, accessToken, refreshToken };
 }
 
 export async function register(input: RegisterInput): Promise<UserDocument> {
@@ -99,6 +112,11 @@ export async function login(input: LoginInput) {
   }
   if (!user.isVerified)
     throw new AppError("Please verify your email first", 403);
+
+  if (user.status === "suspended") {
+    throw new AppError("Your account has been suspended", 403);
+  }
+
   return issueTokens(user, input.rememberMe ?? false);
 }
 
@@ -116,6 +134,14 @@ export async function refresh(oldToken?: string) {
   }
 
   const user = await User.findById(payload.id);
+
+  if (user?.status === "suspended") {
+    user.refreshTokens = [];
+    await user.save();
+
+    throw new AppError("Your account has been suspended", 403);
+  }
+
   const tokenHash = hashToken(oldToken);
 
   const known = user?.refreshTokens.some(

@@ -30,6 +30,8 @@ const config = {
   jwtRefreshSecret: process.env.JWT_REFRESH_SECRET!,
   clientUrl: process.env.CLIENT_URL!,
   resendApiKey: process.env.RESEND_API_KEY,
+  khaltiSecret: process.env.KHALTI_SECRET_KEY,
+  khaltiBase: process.env.KHALTI_BASE || "https://a.khalti.com/api/v2",
 
   smtp: {
     host: smtpHost,

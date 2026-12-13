@@ -19,7 +19,14 @@ export const protect = catchAsync(async (req, _res, next) => {
   }
 
   const user = await User.findById(payload.id);
-  if (!user) throw new AppError("Account no longer exists", 401);
+
+  if (!user) {
+    throw new AppError("Account no longer exists", 401);
+  }
+
+  if (user.status === "suspended") {
+    throw new AppError("Your account has been suspended", 403);
+  }
 
   req.user = user;
   next();
