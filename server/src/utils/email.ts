@@ -1,17 +1,4 @@
-import nodemailer from "nodemailer";
 import config from "../config/env";
-
-const transporter = config.smtp.host
-  ? nodemailer.createTransport({
-      host: config.smtp.host,
-      port: config.smtp.port,
-      secure: config.smtp.port === 465,
-      auth: {
-        user: config.smtp.user,
-        pass: config.smtp.pass,
-      },
-    })
-  : null;
 
 type EmailOptions = {
   to: string;
@@ -24,23 +11,30 @@ export const sendEmail = async ({
   subject,
   html,
 }: EmailOptions): Promise<void> => {
-  if (!transporter) {
-    throw new Error(
-      "SMTP is not configured. Check your environment variables.",
-    );
+  if (!config.resendApiKey) {
+    throw new Error("RESEND_API_KEY is not configured.");
   }
 
-  try {
-    await transporter.sendMail({
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${config.resendApiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
       from: config.smtp.from,
-      to,
+      to: [to],
       subject,
       html,
-    });
+    }),
+  });
 
-    console.log(`Email sent successfully: ${subject} -> ${to}`);
-  } catch (error) {
-    console.error("Email delivery failed:", error);
-    throw error;
+  const result = await response.json();
+
+  if (!response.ok) {
+    console.error("Resend email error:", result);
+    throw new Error("Resend failed to send the email.");
   }
+
+  console.log(`Email sent successfully: ${subject} -> ${to}`);
 };
