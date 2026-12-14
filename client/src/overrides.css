@@ -123,3 +123,64 @@ td {
 .theme-toggle-icon:hover {
   background: var(--surface-2);
 }
+
+/* Mobile notification dropdown fix */
+@media (max-width: 760px) {
+  .notif-wrap {
+    position: static !important;
+  }
+
+  .head-actions {
+    position: static !important;
+  }
+
+  .notif-menu {
+    position: fixed !important;
+    top: 64px !important;
+    right: 12px !important;
+    left: auto !important;
+    width: min(360px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px);
+    max-height: 65vh;
+    overflow-y: auto;
+    z-index: 9999;
+  }
+}
+
+/* Mobile navigation layout */
+@media (max-width: 760px) {
+  .sidebar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px !important;
+    height: auto !important;
+    overflow: visible;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 4px !important;
+  }
+
+  .user-chip {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 !important;
+    max-width: 180px;
+    padding: 8px !important;
+  }
+
+  .nav-link {
+    grid-row: 2;
+    width: fit-content;
+    white-space: nowrap;
+    padding: 9px 10px;
+  }
+
+  .nav-gap {
+    display: none !important;
+  }
+}
