@@ -1215,8 +1215,25 @@ td .thumb-sm {
     flex-direction: column;
     align-items: stretch;
   }
+  .notif-wrap {
+    position: static;
+  }
+
+  .head-actions {
+    position: relative;
+    align-self: flex-start;
+  }
+
   .notif-menu {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    left: auto;
     width: min(360px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+    max-height: min(440px, 65vh);
+    overflow-y: auto;
+    z-index: 100;
   }
 }
 
