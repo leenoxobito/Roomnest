@@ -3275,3 +3275,66 @@ td .thumb-sm {
     letter-spacing: 0.13em;
   }
 }
+
+/* FINAL AUTH LIGHT MODE — CLEAN WHITE */
+
+:root[data-theme="light"] .auth-page {
+  background: #f8f9f7 !important;
+  color: #26332c !important;
+}
+
+:root[data-theme="light"] .auth-card,
+:root[data-theme="light"] .auth-form {
+  background: #ffffff !important;
+  color: #26332c !important;
+  border-color: #e5e9e5 !important;
+}
+
+:root[data-theme="light"] .auth-form h1 {
+  color: #183f32 !important;
+}
+
+:root[data-theme="light"] .auth-form .input-icon {
+  background: #f4f5f3 !important;
+  border-color: #e1e5e0 !important;
+  color: #64756a !important;
+}
+
+:root[data-theme="light"] .auth-form input.input {
+  background: transparent !important;
+  color: #26332c !important;
+}
+
+:root[data-theme="light"] .auth-form input::placeholder {
+  color: #89938c !important;
+}
+
+:root[data-theme="light"] .auth-form .role-switch {
+  background: #f1f3f0 !important;
+  border-color: #e1e5e0 !important;
+}
+
+:root[data-theme="light"] .auth-form .role-switch button {
+  color: #536158 !important;
+}
+
+:root[data-theme="light"] .auth-form .role-switch button[aria-pressed="true"] {
+  background: #183f32 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .auth-form .social-login-btn {
+  background: #ffffff !important;
+  color: #26332c !important;
+  border-color: #e1e5e0 !important;
+}
+
+:root[data-theme="light"] .auth-form .btn-primary {
+  background: #183f32 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="light"] .auth-form .auth-links,
+:root[data-theme="light"] .auth-footer-note {
+  color: #68746b !important;
+}
