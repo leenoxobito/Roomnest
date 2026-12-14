@@ -147,11 +147,12 @@ td {
   }
 }
 
-/* Mobile navigation layout */
+/* Mobile navigation layout fix */
 @media (max-width: 760px) {
   .sidebar {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) auto;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
     align-items: center;
     gap: 8px;
     padding: 10px 12px !important;
@@ -159,25 +160,31 @@ td {
     overflow: visible;
   }
 
+  /* Logo and profile stay on the first row */
   .brand {
-    grid-column: 1;
-    grid-row: 1;
+    order: 1;
+    flex: 1 1 120px;
+    min-width: 0;
     padding: 4px !important;
   }
 
   .user-chip {
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0 !important;
+    order: 1;
+    flex: 0 1 180px;
     max-width: 180px;
+    min-width: 0;
+    margin: 0 0 0 auto !important;
     padding: 8px !important;
   }
 
+  /* Navigation moves below the logo and profile */
   .nav-link {
-    grid-row: 2;
-    width: fit-content;
+    order: 2;
+    flex: 0 0 auto;
+    width: auto;
     white-space: nowrap;
     padding: 9px 10px;
+    font-size: 13px;
   }
 
   .nav-gap {
