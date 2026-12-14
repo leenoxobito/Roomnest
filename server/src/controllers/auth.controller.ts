@@ -3,6 +3,7 @@ import * as authService from "../services/auth.service";
 import catchAsync from "../utils/catchAsync";
 import AppError from "../utils/AppError";
 import { firebaseAdminAuth } from "./../config/firebase";
+import config from "../config/env";
 
 const getRefreshToken = (req: Request): string | undefined =>
   req.cookies?.refreshToken;
@@ -22,7 +23,9 @@ export const register = catchAsync(async (req: Request, res: Response) => {
 
   res.status(201).json({
     success: true,
-    message: "Registration successful. Please verify your email.",
+    message: config.requireEmailVerification
+      ? "Registration successful. Please verify your email."
+      : "Registration successful. You can now log in.",
     user,
   });
 });

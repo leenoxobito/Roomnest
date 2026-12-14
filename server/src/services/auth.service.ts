@@ -74,6 +74,7 @@ export async function register(input: RegisterInput): Promise<UserDocument> {
   }
 
   const role: UserRole = input.role;
+
   const user = await User.create({
     name: input.name,
     email: input.email,
@@ -82,7 +83,14 @@ export async function register(input: RegisterInput): Promise<UserDocument> {
     isApproved: role !== "landlord",
   });
 
-  await sendVerification(user);
+  if (config.requireEmailVerification) {
+    await sendVerification(user);
+  } else {
+    user.isVerified = true;
+    user.emailVerification = undefined;
+    await user.save();
+  }
+
   return user;
 }
 
@@ -110,8 +118,9 @@ export async function login(input: LoginInput) {
   if (!user || !(await user.comparePassword(input.password))) {
     throw new AppError("Invalid email or password", 401);
   }
-  if (!user.isVerified)
+  if (config.requireEmailVerification && !user.isVerified) {
     throw new AppError("Please verify your email first", 403);
+  }
 
   if (user.status === "suspended") {
     throw new AppError("Your account has been suspended", 403);

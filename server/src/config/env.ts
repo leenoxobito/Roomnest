@@ -25,6 +25,9 @@ const config = {
   nodeEnv: process.env.NODE_ENV || "development",
   port: Number(process.env.PORT) || 5000,
 
+  // Email verification can be disabled for testing.
+  requireEmailVerification: process.env.REQUIRE_EMAIL_VERIFICATION !== "false",
+
   mongoUri: process.env.MONGODB_URI!,
   jwtAccessSecret: process.env.JWT_ACCESS_SECRET!,
   jwtRefreshSecret: process.env.JWT_REFRESH_SECRET!,
