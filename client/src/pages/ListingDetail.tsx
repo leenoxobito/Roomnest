@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Flag } from "lucide-react";
-import { api } from "../api";
+import { api, ApiError } from "../api";
 import { useAuth } from "../auth";
 import { PageHead } from "../components/Layout";
 import {
@@ -104,7 +104,25 @@ function RequestForm({ listing }: { listing: Listing }) {
       });
       navigate("/bookings");
     } catch (err) {
-      setError((err as Error).message);
+      if (err instanceof ApiError && err.status === 409) {
+        const message = (err as Error).message;
+
+        if (message.includes("already have an active booking")) {
+          setError(
+            "You already have an active request for this room. Please check My Bookings.",
+          );
+        } else {
+          setError(
+            "Sorry! This room is no longer available for your selected dates. Please try another room or choose different dates.",
+          );
+        }
+      } else {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Something went wrong. Please try again.",
+        );
+      }
     } finally {
       setBusy(false);
     }
