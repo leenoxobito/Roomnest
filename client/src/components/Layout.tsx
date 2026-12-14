@@ -111,37 +111,6 @@ export function Layout() {
   );
 }
 
-function AccentToggle() {
-  const [accent, setAccent] = useState(() => {
-    try {
-      return localStorage.getItem("rn-accent") || "red";
-    } catch {
-      return "red";
-    }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.accent = accent;
-    try {
-      localStorage.setItem("rn-accent", accent);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [accent]);
-  return (
-    <div className="accent-toggle" role="group" aria-label="Accent colour">
-      {["red", "teal"].map((a) => (
-        <button
-          key={a}
-          aria-pressed={accent === a}
-          onClick={() => setAccent(a)}
-        >
-          {a === "red" ? "Red" : "Teal"}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 // No live push in this release: the bell polls every 30 seconds.
 function NotificationBell() {
   const [open, setOpen] = useState(false);
