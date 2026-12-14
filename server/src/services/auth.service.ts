@@ -81,6 +81,7 @@ export async function register(input: RegisterInput): Promise<UserDocument> {
     role,
     passwordHash: await User.hashPassword(input.password),
     isApproved: role !== "landlord",
+    ...(role === "landlord" ? { landlordApprovalStatus: "pending" } : {}),
   });
 
   if (config.requireEmailVerification) {

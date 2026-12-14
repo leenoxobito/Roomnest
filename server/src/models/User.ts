@@ -3,6 +3,7 @@ import bcrypt from "bcrypt";
 
 export type UserRole = "student" | "landlord" | "admin";
 export type AuthProvider = "password" | "google" | "facebook";
+export type LandlordApprovalStatus = "pending" | "approved" | "rejected";
 
 type TokenRecord = {
   tokenHash: string;
@@ -29,6 +30,8 @@ export interface IUser {
   refreshTokens: TokenRecord[];
   createdAt: Date;
   updatedAt: Date;
+  landlordApprovalStatus?: LandlordApprovalStatus;
+  rejectionReason?: string;
 }
 
 export interface UserMethods {
@@ -100,6 +103,17 @@ const userSchema = new Schema<IUser, UserModel, UserMethods>(
     isApproved: {
       type: Boolean,
       default: false,
+    },
+    landlordApprovalStatus: {
+      type: String,
+      enum: ["pending", "approved", "rejected"],
+      required: false,
+    },
+
+    rejectionReason: {
+      type: String,
+      trim: true,
+      maxlength: 500,
     },
     status: {
       type: String,

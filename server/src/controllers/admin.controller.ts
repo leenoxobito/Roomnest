@@ -65,6 +65,10 @@ export const getAdminUsers = catchAsync(async (req, res) => {
   if (pending === "true") {
     filter.role = "landlord";
     filter.isApproved = false;
+    filter.$or = [
+      { landlordApprovalStatus: "pending" },
+      { landlordApprovalStatus: { $exists: false } },
+    ];
   }
 
   const users = await User.find(filter)
@@ -89,7 +93,7 @@ export const updateAdminUser = catchAsync(async (req, res) => {
   const id = req.params.id;
 
   if (typeof id !== "string" || !mongoose.Types.ObjectId.isValid(id)) {
-    throw new AppError("Invalid report ID", 400);
+    throw new AppError("Invalid user ID", 400);
   }
 
   const user = await User.findById(id);
@@ -102,14 +106,37 @@ export const updateAdminUser = catchAsync(async (req, res) => {
     throw new AppError("Admin accounts cannot be modified here", 403);
   }
 
-  const { landlordApproved, status } = req.body;
+  const { landlordApproved, rejectionReason, status } = req.body;
 
   if (landlordApproved !== undefined) {
     if (user.role !== "landlord" || typeof landlordApproved !== "boolean") {
       throw new AppError("Invalid landlord approval update", 400);
     }
 
-    user.isApproved = landlordApproved;
+    if (landlordApproved) {
+      user.isApproved = true;
+      user.landlordApprovalStatus = "approved";
+      user.rejectionReason = undefined;
+    } else {
+      throw new AppError("Use the rejection action and provide a reason", 400);
+    }
+  }
+
+  if (rejectionReason !== undefined) {
+    if (
+      user.role !== "landlord" ||
+      typeof rejectionReason !== "string" ||
+      rejectionReason.trim().length < 5
+    ) {
+      throw new AppError(
+        "A rejection reason of at least 5 characters is required",
+        400,
+      );
+    }
+
+    user.isApproved = false;
+    user.landlordApprovalStatus = "rejected";
+    user.rejectionReason = rejectionReason.trim();
   }
 
   if (status !== undefined) {
@@ -124,7 +151,11 @@ export const updateAdminUser = catchAsync(async (req, res) => {
     }
   }
 
-  if (landlordApproved === undefined && status === undefined) {
+  if (
+    landlordApproved === undefined &&
+    rejectionReason === undefined &&
+    status === undefined
+  ) {
     throw new AppError("No valid user updates provided", 400);
   }
 

@@ -9,6 +9,8 @@ export interface User {
   phone?: string;
   isVerified: boolean;
   landlordApproved: boolean;
+  landlordApprovalStatus?: "pending" | "approved" | "rejected";
+  rejectionReason?: string;
   status: "active" | "suspended";
   createdAt: string;
 }
