@@ -9,6 +9,8 @@ import type { Request, Response } from "express";
 
 import config from "./config/env";
 import swaggerDocument from "./docs";
+import errorHandler from "./middleware/errorHandler";
+import AppError from "./utils/AppError";
 
 const app = express();
 
@@ -56,5 +58,13 @@ app.use("/api", routes);
 app.get("/api/health", (_req: Request, res: Response) => {
   res.json({ ok: true });
 });
+
+// Handle unknown routes
+app.use((_req, _res, next) => {
+  next(new AppError("Route not found", 404));
+});
+
+// Global error handler — must be last
+app.use(errorHandler);
 
 export default app;
