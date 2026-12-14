@@ -11,6 +11,7 @@ import { api, ApiError } from "../api";
 import { homeFor, useAuth } from "../auth";
 import { Alert } from "../components/ui";
 import { signInWithGoogle, signInWithFacebook } from "../firebase";
+import ThemeToggle from "../components/ThemeToggle";
 
 function AuthShell({
   title,
@@ -25,18 +26,38 @@ function AuthShell({
 }) {
   return (
     <div className="auth-page">
+      <div className="auth-top-bar">
+        <Link to="/" className="auth-brand">
+          <span className="auth-brand-mark">R</span>
+          <span>RoomNest</span>
+        </Link>
+        <ThemeToggle />
+      </div>
       <div className="auth-card">
         <div className="auth-form">
+          <Link to="/" className="auth-back-link">
+            ← Back to home
+          </Link>
           <h1>{title}</h1>
           {children}
         </div>
+
         <div className="auth-panel">
-          <div>
+          <div className="auth-panel-content">
+            <span className="auth-panel-kicker">WELCOME TO ROOMNEST</span>
             <h2>{panelTitle}</h2>
             <p>{panelText}</p>
+            <div className="auth-panel-decoration">
+              <span>FIND YOUR SPACE.</span>
+              <span>FEEL AT HOME.</span>
+            </div>
           </div>
         </div>
       </div>
+
+      <p className="auth-footer-note">
+        © {new Date().getFullYear()} RoomNest. Find your space. Feel at home.
+      </p>
     </div>
   );
 }

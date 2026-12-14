@@ -24,11 +24,36 @@ import {
   idParams,
   reportBody,
 } from "../validators/listing.validators";
+import cloudinary from "../config/cloudinary";
 
 const router = Router();
+const uploadToCloudinary = (file: Express.Multer.File) => {
+  return new Promise<{ url: string; publicId: string }>((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: "roomnest/listings",
+        resource_type: "image",
+      },
+      (error, result) => {
+        if (error || !result) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : JSON.stringify(error || "Cloudinary upload failed");
 
-const UPLOAD_DIR = path.join(__dirname, "..", "..", "uploads");
+          return reject(new Error(message));
+        }
 
+        resolve({
+          url: result.secure_url,
+          publicId: result.public_id,
+        });
+      },
+    );
+
+    stream.end(file.buffer);
+  });
+};
 // Booking statuses that prevent listing deletion.
 const HOLDING_STATUSES = [
   "accepted",
@@ -305,14 +330,10 @@ router.post(
       throw new AppError("Listing not found", 404);
     }
 
-    // Run Multer and forward any upload errors.
     await new Promise<void>((resolve, reject) => {
       uploadListingPhotos(req, res, (error) => {
-        if (error) {
-          reject(error);
-        } else {
-          resolve();
-        }
+        if (error) reject(error);
+        else resolve();
       });
     });
 
@@ -322,21 +343,34 @@ router.post(
       throw new AppError("No photos uploaded", 400);
     }
 
-    const added = files.map((file) => `/uploads/${file.filename}`);
-
-    if (listing.photos.length + added.length > 12) {
-      await Promise.all(
-        files.map((file) =>
-          fs.rm(path.join(UPLOAD_DIR, file.filename), { force: true }),
-        ),
-      );
-
+    if (listing.photos.length + files.length > 12) {
       throw new AppError("A listing can have at most 12 photos", 400);
     }
 
-    listing.photos.push(...added);
+    const uploaded: { url: string; publicId: string }[] = [];
 
-    await listing.save();
+    try {
+      for (const file of files) {
+        uploaded.push(await uploadToCloudinary(file));
+      }
+
+      // Keep IDs aligned with the existing photos.
+      if (listing.photoPublicIds.length !== listing.photos.length) {
+        listing.photoPublicIds = listing.photos.map(() => "");
+      }
+
+      listing.photos.push(...uploaded.map((photo) => photo.url));
+
+      listing.photoPublicIds.push(...uploaded.map((photo) => photo.publicId));
+
+      await listing.save();
+    } catch (error) {
+      await Promise.allSettled(
+        uploaded.map((photo) => cloudinary.uploader.destroy(photo.publicId)),
+      );
+
+      throw error;
+    }
 
     res.json({ listing });
   }),
@@ -376,19 +410,21 @@ router.delete(
 
     const { url } = body.data;
 
-    if (!listing.photos.includes(url)) {
+    const photoIndex = listing.photos.indexOf(url);
+
+    if (photoIndex === -1) {
       throw new AppError("Photo not found", 404);
     }
 
-    listing.photos = listing.photos.filter((photo) => photo !== url);
+    const publicId = listing.photoPublicIds[photoIndex];
+
+    listing.photos.splice(photoIndex, 1);
+    listing.photoPublicIds.splice(photoIndex, 1);
 
     await listing.save();
 
-    // Delete only files inside our uploads directory.
-    if (url.startsWith("/uploads/")) {
-      const filename = path.basename(url);
-
-      await fs.rm(path.join(UPLOAD_DIR, filename), { force: true });
+    if (publicId) {
+      await cloudinary.uploader.destroy(publicId);
     }
 
     res.json({ listing });

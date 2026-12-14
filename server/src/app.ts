@@ -1,4 +1,3 @@
-import path from "path";
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -49,13 +48,6 @@ app.use(
     windowMs: 15 * 60 * 1000,
     limit: 1000,
     skip: () => config.nodeEnv === "test",
-  }),
-);
-
-app.use(
-  "/uploads",
-  express.static(path.join(__dirname, "..", "uploads"), {
-    maxAge: "7d",
   }),
 );
 

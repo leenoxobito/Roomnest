@@ -23,6 +23,7 @@ export interface IListing {
   beds: number;
   amenities: string[];
   photos: string[];
+  photoPublicIds: string[];
   availableFrom?: Date;
   status: ListingStatus;
   hiddenReason?: string;
@@ -113,6 +114,10 @@ const listingSchema = new Schema<IListing>(
       default: [],
     },
     photos: {
+      type: [String],
+      default: [],
+    },
+    photoPublicIds: {
       type: [String],
       default: [],
     },
