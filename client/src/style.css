@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cinzel:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap");
 :root {
   --bg: #0b0a0d;
   --surface: #141216;
@@ -1660,41 +1661,60 @@ td .thumb-sm {
   gap: 10px;
 }
 
-/* INTRO */
+/* INTRO — stronger contrast and typography */
 
 .landing-intro {
-  padding: 100px 20px;
-  background: var(--land-green);
-  color: white;
+  padding: 110px 20px;
+  background: #183f32;
+  color: #fffefa;
   text-align: center;
 }
 
 .landing-intro > p:first-child {
-  color: #c4c7b5;
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: 700;
+  color: #d5c49f;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
 }
 
 .landing-intro h2 {
-  margin-top: 25px;
-  font-family: Georgia, serif;
-  font-size: clamp(42px, 5vw, 64px);
-  line-height: 1.15;
+  margin-top: 28px;
+  font-family: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.08;
   font-weight: 400;
-  letter-spacing: -2px;
+  letter-spacing: -0.035em;
+  color: #fffefa;
 }
 
 .landing-intro h2 span {
-  color: #d2bc93;
+  color: #d6bd91;
+  font-style: italic;
 }
 
 .landing-intro-copy {
   max-width: 560px;
-  margin: 22px auto 0;
-  color: #d2dbd2;
-  font-size: 13px;
+  margin: 25px auto 0;
+  color: #e5e9df;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.9;
+}
+
+@media (max-width: 650px) {
+  .landing-intro {
+    padding: 85px 24px;
+  }
+
+  .landing-intro h2 {
+    font-size: clamp(43px, 11vw, 58px);
+  }
+
+  .landing-intro-copy {
+    font-size: 13px;
+  }
 }
 
 /* FEATURED LISTINGS */
@@ -3129,4 +3149,129 @@ td .thumb-sm {
 :root[data-theme="dark"] .landing-final .landing-dark-cta {
   background: #edf4ef;
   color: #183f32 !important;
+}
+
+/* =========================================
+   ROOMNEST EDITORIAL TYPOGRAPHY
+   Display: Bodoni Moda | Labels: Cinzel | UI: Poppins
+========================================= */
+
+.landing {
+  --land-display: "Bodoni Moda", "Bodoni MT", Didot, Georgia, serif;
+  --land-label: "Cinzel", Georgia, serif;
+  font-family: "Poppins", sans-serif;
+}
+
+.landing .landing-hero h1,
+.landing .landing-intro h2,
+.landing .landing-section-heading h2,
+.landing .landing-how h2,
+.landing .landing-landlord h2,
+.landing .landing-final h2 {
+  font-family: var(--land-display);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  font-optical-sizing: auto;
+}
+
+.landing .landing-hero h1 {
+  font-size: clamp(62px, 7vw, 100px);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.landing .landing-intro h2 {
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1.02;
+}
+
+.landing .landing-section-heading h2,
+.landing .landing-how h2 {
+  font-size: clamp(40px, 4.5vw, 58px);
+  line-height: 1.04;
+}
+
+.landing .landing-landlord h2 {
+  font-size: clamp(48px, 5vw, 68px);
+  line-height: 1.02;
+}
+
+.landing .landing-final h2 {
+  font-size: clamp(44px, 5.5vw, 70px);
+  line-height: 1.05;
+}
+
+.landing .landing-eyebrow,
+.landing .landing-kicker,
+.landing .landing-intro > p:first-child {
+  font-family: var(--land-label);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+}
+
+.landing .landing-steps h3,
+.landing .landing-trust h3 {
+  font-family: var(--land-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.landing .landing-steps h3 {
+  font-size: 27px;
+}
+
+.landing .landing-trust h3 {
+  font-size: 26px;
+}
+
+.landing .landing-brand {
+  font-family: var(--land-display);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.landing .landing-hero-description,
+.landing .landing-intro-copy,
+.landing .landing-section-heading p,
+.landing .landing-how-heading > p,
+.landing .landing-landlord-content > p,
+.landing .landing-final > p {
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+@media (max-width: 650px) {
+  .landing .landing-hero h1 {
+    font-size: clamp(54px, 14vw, 76px);
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  .landing .landing-intro h2 {
+    font-size: clamp(44px, 11vw, 60px);
+  }
+
+  .landing .landing-section-heading h2,
+  .landing .landing-how h2 {
+    font-size: clamp(38px, 10vw, 50px);
+  }
+
+  .landing .landing-landlord h2 {
+    font-size: clamp(44px, 11vw, 60px);
+  }
+
+  .landing .landing-final h2 {
+    font-size: clamp(40px, 10vw, 56px);
+  }
+
+  .landing .landing-eyebrow,
+  .landing .landing-kicker,
+  .landing .landing-intro > p:first-child {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
 }
