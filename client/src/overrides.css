@@ -1,0 +1,125 @@
+/* Theme tokens */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0f0d;
+  --surface: #141c18;
+  --surface-2: #1b2821;
+  --surface-3: #25352c;
+  --border: rgba(237, 244, 239, 0.1);
+  --border-strong: rgba(237, 244, 239, 0.18);
+  --text: #edf4ef;
+  --muted: #a4b0a8;
+  --faint: #7d8a81;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-2: #f0f3ef;
+  --surface-3: #e5eae5;
+  --border: rgba(28, 45, 35, 0.1);
+  --border-strong: rgba(28, 45, 35, 0.18);
+  --text: #203229;
+  --muted: #59685f;
+  --faint: #748078;
+}
+
+/* Keep accent selection independent of the selected theme. */
+:root[data-accent="teal"] {
+  --accent: #2dd4bf;
+  --accent-2: #0f766e;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-glow: rgba(45, 212, 191, 0.3);
+}
+
+:root[data-theme="light"][data-accent="teal"] {
+  --accent: #0f766e;
+  --accent-2: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-glow: rgba(15, 118, 110, 0.22);
+}
+
+/* Global canvas and dashboard surfaces */
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sidebar,
+.card,
+.notif-menu,
+.searchbar,
+.user-chip,
+.fact,
+.auth-card,
+.auth-form {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.sidebar {
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+}
+
+.card {
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+}
+
+.user-chip,
+.searchbar,
+.fact,
+.notif-menu {
+  background: var(--surface);
+}
+
+.page-head h1,
+.card-head h3,
+.stat .value,
+.booking h4,
+.listing-card h4,
+.brand,
+th,
+td {
+  color: var(--text);
+}
+
+.page-head p,
+.card-head small,
+.booking .meta,
+.muted,
+.stat .label,
+.fact small,
+.price small,
+.notif-item small {
+  color: var(--muted);
+}
+
+.nav-link {
+  color: var(--muted);
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.nav-link.active {
+  color: var(--text);
+  background: linear-gradient(90deg, var(--accent-soft), var(--surface-2));
+}
+
+.icon-btn,
+.theme-toggle-icon {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.icon-btn:hover,
+.theme-toggle-icon:hover {
+  background: var(--surface-2);
+}
