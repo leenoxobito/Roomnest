@@ -95,8 +95,11 @@ export const createBooking = async (
     throw new AppError("You already have an active booking for this room", 409);
   }
 
-  if (await overlaps(listing._id, input.moveIn, endDate, ["confirmed"])) {
-    throw new AppError("The room is already booked for those dates", 409);
+  if (await overlaps(listing._id, input.moveIn, endDate, HOLDING_STATUSES)) {
+    throw new AppError(
+      "This room has already been booked for those dates",
+      409,
+    );
   }
 
   return runInTransaction(async (session) => {

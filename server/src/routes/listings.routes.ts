@@ -135,8 +135,18 @@ router.get(
       Listing.countDocuments(filter),
     ]);
 
+    const bookedListingIds = await Booking.distinct("listingId", {
+      listingId: { $in: items.map((item) => item._id) },
+      status: { $in: HOLDING_STATUSES },
+    });
+
+    const bookedIds = new Set(bookedListingIds.map((id) => String(id)));
+
     res.json({
-      items,
+      items: items.map((item) => ({
+        ...item.toObject(),
+        isBooked: bookedIds.has(String(item._id)),
+      })),
       total,
       page,
       pages: Math.max(1, Math.ceil(total / limit)),
@@ -506,8 +516,16 @@ router.get(
       User.findById(listing.landlordId).select("name"),
     ]);
 
+    const isBooked = await Booking.exists({
+      listingId: listing._id,
+      status: { $in: HOLDING_STATUSES },
+    });
+
     res.json({
-      listing,
+      listing: {
+        ...listing.toObject(),
+        isBooked: Boolean(isBooked),
+      },
       reviews,
       landlord,
     });
