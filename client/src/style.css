@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cinzel:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap");
-
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap");
 /* ROOMNEST — unified forest-green design system */
 :root {
   color-scheme: light;
@@ -446,28 +446,72 @@ select.input option {
 .landing-hero h1 {
   margin: 22px 0 18px;
   font:
-    500 clamp(52px, 6.2vw, 82px)/0.98 "Bodoni Moda",
+    500 clamp(52px, 6.2vw, 82px)/1.04 "DM Serif Display",
     Georgia,
     serif;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   color: var(--ink);
 }
-.landing-hero h1 span,
-.landing-intro h2 span,
-.landing-landlord h2 span {
+
+.landing-hero h1 span {
   color: var(--green);
+  font-family: "DM Serif Display", Georgia, serif;
   font-style: italic;
+  font-weight: 400;
 }
-:root[data-theme="dark"] .landing-hero h1 span,
-:root[data-theme="dark"] .landing-intro h2 span,
-:root[data-theme="dark"] .landing-landlord h2 span {
-  color: var(--sage);
+.landing-intro {
+  display: grid;
+  grid-template-columns: 0.7fr 1.1fr 1fr;
+  align-items: center;
+  gap: 36px;
+  padding: 58px max(32px, calc((100% - 1120px) / 2));
+  background: #183f32;
+  color: #f7f6ef;
 }
-.landing-hero-description {
-  max-width: 490px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.85;
+
+.landing-intro > p:first-child {
+  color: #a8d69a;
+  font:
+    600 11px "Cinzel",
+    serif;
+  letter-spacing: 0.14em;
+}
+
+.landing-intro h2 {
+  color: #f7f6ef;
+  font:
+    500 clamp(30px, 3vw, 42px)/1.12 "DM Serif Display",
+    Georgia,
+    serif;
+}
+
+.landing-intro h2 span {
+  color: #a8d69a;
+}
+
+.landing-intro .landing-intro-copy {
+  max-width: 420px;
+  color: rgba(247, 246, 239, 0.86);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* Keep the intro strip dark in both themes */
+:root[data-theme="dark"] .landing-intro {
+  background: #183f32;
+  color: #f7f6ef;
+}
+
+:root[data-theme="dark"] .landing-intro h2 {
+  color: #f7f6ef;
+}
+
+:root[data-theme="dark"] .landing-intro h2 span {
+  color: #a8d69a;
+}
+
+:root[data-theme="dark"] .landing-intro .landing-intro-copy {
+  color: rgba(247, 246, 239, 0.86);
 }
 .landing-search {
   display: flex;
