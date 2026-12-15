@@ -213,6 +213,17 @@ select.input option {
   color: var(--muted);
   cursor: pointer;
 }
+/* Avoid browser-native password reveal controls duplicating our eye button */
+.password-input input::-ms-reveal,
+.password-input input::-ms-clear {
+  display: none;
+}
+
+.password-input input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1157,6 +1168,7 @@ select.input option {
   grid-template-columns: 238px minmax(0, 1fr);
   background: var(--bg);
 }
+/* RoomNest — deep forest navigation */
 .sidebar {
   position: sticky;
   top: 0;
@@ -1165,56 +1177,121 @@ select.input option {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 24px 15px;
-  background: var(--green);
-  color: white;
+  gap: 8px;
+  padding: 28px 16px 18px;
+  background: #14271e;
+  color: #edf3eb;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .sidebar .brand {
-  color: white;
-  padding: 2px 8px 28px;
-  font-size: 21px;
-}
-.sidebar .brand-logo {
-  background: var(--sage);
-  color: #173023;
-}
-.nav-link {
   display: flex;
   align-items: center;
   gap: 11px;
-  min-height: 43px;
-  padding: 10px 12px;
+  padding: 2px 9px 34px;
+  color: #f2f5ef;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.sidebar .brand-logo {
+  background: #a8d69a;
+  color: #14271e;
+  border-radius: 10px;
+}
+
+.sidebar nav {
+  display: flex !important;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 45px;
+  padding: 11px 13px;
   border-radius: 9px;
-  color: rgba(255, 255, 255, 0.75);
+  color: #b8c7bb;
   font-size: 12px;
   font-weight: 500;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
 }
+
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.09);
-  color: white;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
 }
+
 .nav-link.active {
-  background: var(--sage);
-  color: #183322;
-  font-weight: 700;
+  background: #294637;
+  color: #c3e6b7;
+  font-weight: 600;
+  box-shadow: inset 3px 0 #a8d69a;
 }
+
 .nav-gap {
-  height: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  margin-bottom: 8px;
+  height: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 9px;
 }
+
 .user-chip {
   margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   min-width: 0;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.08);
+  padding: 12px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  color: #edf3eb;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #a8d69a;
+  color: #14271e;
+  font-weight: 700;
+}
+
+.user-chip .who {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.user-chip .who b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.user-chip .who small {
+  color: #a8b9ac;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.user-chip button {
+  border: 0;
+  background: transparent;
+  color: #b8c7bb;
+  cursor: pointer;
+}
+
+.user-chip button:hover {
   color: white;
 }
 .avatar {
